@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Simulasi TO TKA SD</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    padding: 20px;
+}
+h2 {
+    text-align: center;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    margin-top: 20px;
+}
+th, td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+}
+th {
+    background: #2c7be5;
+    color: white;
+    position: sticky;
+    top: 0;
+}
+.inline {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+button {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: opacity 0.2s;
+}
+button:hover {
+    opacity: 0.8;
+}
+.copy-user {
+    background: #28a745;
+    color: white;
+}
+.copy-pass {
+    background: #f44336;
+    color: white;
+}
+.login {
+    background: #ff9800;
+    color: white;
+    text-decoration: none;
+}
+a {
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Simulasi TO TKA SD - SDIA 28 Solo Baru</h2>
+
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Nama</th>
+<th>Username</th>
+<th>Password</th>
+<th>Ujian</th>
+</tr>
+</thead>
+<tbody id="student-list">
+<script>
+const students = [
+    ["Adolfwi Mouamar Wahid", "sdia28-2526001", "2526001"],
+    ["Al Ghazali Bagas Haziq Mintoro", "sdia28-2526002", "2526002"],
+    ["Anindya Dea Hati Wiwoho", "sdia28-2526003", "2526003"],
+    ["Arini Hendri Arto", "sdia28-2526004", "2526004"],
+    ["Evandra Virendrasakhi Zhafran", "sdia28-2526005", "2526005"],
+    ["Faizal Putra Wijaya", "sdia28-2526006", "2526006"],
+    ["Fathan Satya Nagara", "sdia28-2526007", "2526007"],
+    ["Finsha Putri Natasha", "sdia28-2526008", "2526008"],
+    ["Gabriel Nomeo", "sdia28-2526009", "2526009"],
+    ["Genta Satria Wicaksono", "sdia28-2526010", "2526010"],
+    ["Gibran Wibawa Adiwinata", "sdia28-2526011", "2526011"],
+    ["Ilham Dzaky Avicena", "sdia28-2526012", "2526012"],
+    ["Khanisa Alesha Az Zahra", "sdia28-2526013", "2526013"],
+    ["Laire Alfath Qaireen Nasywa", "sdia28-2526014", "2526014"],
+    ["Lareina Sakhi Edelweiss", "sdia28-2526015", "2526015"],
+    ["Luvinna Sarah Pramesti", "sdia28-2526016", "2526016"],
+    ["Muhammad Kun Al-Faqih", "sdia28-2526017", "2526017"],
+    ["Muhammad Mawla Loudiansyah", "sdia28-2526018", "2526018"],
+    ["Muhammad Pandu Satrio Dewanto", "sdia28-2526019", "2526019"],
+    ["Nadhira Milanoura Perdana", "sdia28-2526020", "2526020"],
+    ["Nafisa Victoria Susanto", "sdia28-2526021", "2526021"],
+    ["Najma Rihadatu Aysa", "sdia28-2526022", "2526022"],
+    ["Presentina Evelyn Doteminako", "sdia28-2526023", "2526023"],
+    ["Raffasya Azhareka Dafirizqy", "sdia28-2526024", "2526024"],
+    ["Riefya Aqila Shofia Al Khumaira", "sdia28-2526025", "2526025"],
+    ["Syafiq Khairul Anam", "sdia28-2526026", "2526026"],
+    ["Tegar Sakha Adinata", "sdia28-2526027", "2526027"],
+    ["Abidzar Fawwaz Azzamy", "sdia28-2526028", "2526028"],
+    ["Abyantara Mazka Mahatma", "sdia28-2526029", "2526029"],
+    ["Adhyastha Syafin Aqilla Pratama", "sdia28-2526030", "2526030"],
+    ["Alana Sadubudi", "sdia28-2526031", "2526031"],
+    ["Alhafiizh Bintang Fathii Ramadhan", "sdia28-2526032", "2526032"],
+    ["Anindito Abimanyu Yudica", "sdia28-2526033", "2526033"],
+    ["Athar Rafief Wiratama", "sdia28-2526034", "2526034"],
+    ["Bilqis Kamila Baiq", "sdia28-2526035", "2526035"],
+    ["Celestial Navy Pradana Santoso", "sdia28-2526036", "2526036"],
+    ["Fatimah Hasan", "sdia28-2526037", "2526037"],
+    ["Haidar Muzakki Hermawan", "sdia28-2526038", "2526038"],
+    ["Ihsan Muhammad Faruq", "sdia28-2526039", "2526039"],
+    ["Jaris Badru Tamam", "sdia28-2526040", "2526040"],
+    ["Jonathan Fahreza", "sdia28-2526041", "2526041"],
+    ["Kasmira Nandini Arimbi", "sdia28-2526042", "2526042"],
+    ["Khayla Batrisya Indrawan", "sdia28-2526043", "2526043"],
+    ["Marsha Anindya Tabitha", "sdia28-2526044", "2526044"],
+    ["Mazenava Faloren Veremya", "sdia28-2526045", "2526045"],
+    ["Naafisah Almaira Khrisna", "sdia28-2526046", "2526046"],
+    ["Nabil Razqa Nayottama", "sdia28-2526047", "2526047"],
+    ["Nabila Shidqia Althafunnisa", "sdia28-2526048", "2526048"],
+    ["Puanda Alfatih Kirana", "sdia28-2526049", "2526049"],
+    ["Raydivyanisa Anugrah", "sdia28-2526050", "2526050"],
+    ["Rayhan Ahmad Al Khalifah Arviputra", "sdia28-2526051", "2526051"],
+    ["Sheehan Adline Maysandy", "sdia28-2526052", "2526052"],
+    ["Tristan Adhyaksa Rahman", "sdia28-2526053", "2526053"],
+    ["Ulfira Zahra Latifa", "sdia28-2526054", "2526054"],
+    ["Zaki Mohammad Basalamah", "sdia28-2526055", "2526055"],
+    ["Alecia Mikayla Dafania", "sdia28-2526056", "2526056"],
+    ["Aleena Syifa Maheswari", "sdia28-2526057", "2526057"],
+    ["Alifia Aysha Salsabila", "sdia28-2526058", "2526058"],
+    ["Ananda Pradana Farabi", "sdia28-2526059", "2526059"],
+    ["Aqila Qaisara Salsabila", "sdia28-2526060", "2526060"],
+    ["Arka Keandra Alvarylo", "sdia28-2526061", "2526061"],
+    ["Athallah Akbar Narendra", "sdia28-2526062", "2526062"],
+    ["Aulya Nur Lutfhi Az Zahra", "sdia28-2526063", "2526063"],
+    ["Azka Darrel Adhiatmadja", "sdia28-2526064", "2526064"],
+    ["Azka Naufal Atharizz Calief", "sdia28-2526065", "2526065"],
+    ["Azura Carissa Wandri", "sdia28-2526066", "2526066"],
+    ["Dude Arifa Jatmiko Aji", "sdia28-2526067", "2526067"],
+    ["Fatih Ibra Anwar", "sdia28-2526068", "2526068"],
+    ["Iftina Taqiyya Hafizha", "sdia28-2526069", "2526069"],
+    ["Keenan Al Biruni Sanjaya", "sdia28-2526070", "2526070"],
+    ["Khaira Salsabila Putri", "sdia28-2526071", "2526071"],
+    ["Mackenzi Oziel Nayotama", "sdia28-2526072", "2526072"],
+    ["Maheswari Arsylla Ramadhani", "sdia28-2526073", "2526073"],
+    ["Muhammad Adlan Fadhlurrahman", "sdia28-2526074", "2526074"],
+    ["Muhammad Hafidz Aryan", "sdia28-2526075", "2526075"],
+    ["Naline Kahla Primawandani", "sdia28-2526076", "2526076"],
+    ["Nazila Azzahratusyita Wibowo", "sdia28-2526077", "2526077"],
+    ["Puri Fatwa Kartini Yudhapoetri", "sdia28-2526078", "2526078"],
+    ["Ruqaya Azkadina Hafla", "sdia28-2526079", "2526079"],
+    ["Sultan Pasha Zavier Absana", "sdia28-2526080", "2526080"],
+    ["Zaidan Sulthon Akhsanuddin", "sdia28-2526081", "2526081"]
+];
+
+const tableBody = document.getElementById('student-list');
+
+students.forEach((student, index) => {
+    let no = index + 1;
+    let row = `
+    <tr>
+        <td>${no}</td>
+        <td style="text-align: left;">${student[0]}</td>
+        <td>
+            <div class="inline">
+                <span id="user${no}">${student[1]}</span>
+                <button class="copy-user" onclick="copyText('user${no}')">Copy</button>
+            </div>
+        </td>
+        <td>
+            <div class="inline">
+                <span id="pass${no}">${student[2]}</span>
+                <button class="copy-pass" onclick="copyText('pass${no}')">Copy</button>
+            </div>
+        </td>
+        <td>
+            <a href="https://lms-sd.salam-alazhar.id/course/view.php?id=16287" target="_blank">
+                <button class="login">Masuk</button>
+            </a>
+        </td>
+    </tr>`;
+    tableBody.innerHTML += row;
+});
+</script>
+</tbody>
+</table>
+
+<script>
+function copyText(id) {
+    let text = document.getElementById(id).innerText;
+    navigator.clipboard.writeText(text).then(() => {
+        alert("Disalin: " + text);
+    }).catch(err => {
+        console.error('Gagal menyalin: ', err);
+    });
+}
+</script>
+
+</body>
+</html>
